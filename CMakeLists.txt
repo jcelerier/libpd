@@ -9,6 +9,7 @@ option(PD_UTILS  "Compile utilities" ON)
 option(PD_EXTRA  "Compile extras" ON)
 option(PD_MULTI  "Compile with multiple instance support" OFF)
 option(PD_LOCALE "Set the LC_NUMERIC number format to the default C locale" ON)
+option(PD_SYSTEM_ALLOCATOR "getbytes() and freebytes() use the C library's own allocator, for a host whose executable has a private malloc()" OFF)
 option(PD_DEFINE_EXTERN "Define EXTERN to a custom string for special linking purposes" "")
 option(LIBPD_STATIC "Build static library" ON)
 option(LIBPD_SHARED "Build shared library" ON)
@@ -272,6 +273,7 @@ endif()
 target_compile_definitions(libpd_private_settings
   INTERFACE
     PD_INTERNAL=1
+    $<$<BOOL:${PD_SYSTEM_ALLOCATOR}>:PD_SYSTEM_ALLOCATOR=1>
 )
 
 target_compile_definitions(libpd_public_settings
